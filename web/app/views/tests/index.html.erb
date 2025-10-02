@@ -1,0 +1,32 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Tests with a very huge title" %>
+
+<h1>Tests</h1>
+
+<table>
+  <thead data-theme="dark">
+    <tr>
+      <th scope="col">Name</th>
+      <th>Price</th>
+      <th>Product</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tests.each do |test| %>
+      <tr>
+        <td><%= test.name %></td>
+        <td><%= test.price %></td>
+        <td><%= test.product.name if test.product %></td>
+        <td>
+          <%= link_to "Show", test %>
+          <%= link_to "Edit", edit_test_path(test) %>
+          <%= link_to "Delete", test_path(test), method: :delete, confirm: "Are you sure?" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New test", new_test_path, role: "button" %>
